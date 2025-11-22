@@ -1,0 +1,241 @@
+{
+	"info": {
+		"_postman_id": "4b630002-5c89-4b31-b1c7-c01279278fd5",
+		"name": "GoREST",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25818102"
+	},
+	"item": [
+		{
+			"name": "CreateNewUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData=JSON.parse(responseBody);\r",
+							"\r",
+							"pm.environment.set(\"user_id_env\",jsonData.id);\r",
+							"\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"\r",
+							"//Pass data to POST request and save to ENV variables\r",
+							"//Get ID from response and save to Env variables\r",
+							"//Pass ID from Env to other calls - GET, PATCH, DELETE\r",
+							"//Compare Data from GET response with ENV varaibles\r",
+							"\r",
+							"\r",
+							"\r",
+							"var random = Math.random().toString(36).substring(2);\r",
+							"\r",
+							"var useremail=\"jack\"+random+\"@gmail.com\";\r",
+							"var username=\"jack\"+random\r",
+							"\r",
+							"pm.environment.set(\"email_env\",useremail);\r",
+							"pm.environment.set(\"username_env\",username);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"{{username_env}}\",\r\n    \"gender\": \"male\",\r\n    \"email\": \"{{email_env}}\",\r\n    \"status\": \"active\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url_GoRest}}/{{path_Global}}",
+					"host": [
+						"{{url_GoRest}}"
+					],
+					"path": [
+						"{{path_Global}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//compare values btwn Response and env varaibles\r",
+							"\r",
+							"pm.test(\"Value comparison\", () => {\r",
+							"\r",
+							"    var jsonData = pm.response.json();\r",
+							"\r",
+							"    var name_env = pm.environment.get(\"username_env\");\r",
+							"    var mail_env = pm.environment.get(\"email_env\");\r",
+							"\r",
+							"    pm.expect(jsonData.name).to.eql(name_env);\r",
+							"    pm.expect(jsonData.email).to.eql(mail_env);\r",
+							"\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{url_GoRest}}/{{path_Global}}/{{user_id_env}}",
+					"host": [
+						"{{url_GoRest}}"
+					],
+					"path": [
+						"{{path_Global}}",
+						"{{user_id_env}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateUser",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"\r",
+							"var random = Math.random().toString(36).substring(2);\r",
+							"\r",
+							"var name=\"Kyle\"+random;\r",
+							"var mail=\"Kyle\"+random+\"@gmail.com\";\r",
+							"\r",
+							"pm.environment.set(\"updateName_env\",name);\r",
+							"pm.environment.set(\"updateMail_env\",mail);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n     \"name\":\"{{updateName_env}}\",\r\n     \"email\":\"{{updateMail_env}}\",\r\n     \"status\": \"INactive\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url_GoRest}}/{{path_Global}}/{{user_id_env}}",
+					"host": [
+						"{{url_GoRest}}"
+					],
+					"path": [
+						"{{path_Global}}",
+						"{{user_id_env}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeleteUser",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "{{url_GoRest}}/{{path_Global}}/{{user_id_env}}",
+					"host": [
+						"{{url_GoRest}}"
+					],
+					"path": [
+						"{{path_Global}}",
+						"{{user_id_env}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "061c9c09b9db7746050051f070f45d4c4208c9c85e5e5e45c397b882215d2117",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
